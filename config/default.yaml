@@ -1,0 +1,57 @@
+# Dify RAG Pipeline Configuration
+# See README.md for parameter documentation
+
+dify:
+  # Dify instance base URL
+  base_url: "http://localhost/v1"
+  # API key for authentication (or set DIFY_API_KEY env var)
+  api_key: ""
+
+pipeline:
+  # Template type: "built-in" or "customized"
+  template_type: "built-in"
+  # Template ID (leave empty to list available templates)
+  template_id: ""
+  # Language filter for templates (e.g., "en-US", "zh-Hans")
+  language: "en-US"
+
+datasource:
+  # Datasource type: "local_file", "online_document", "website_crawl", "online_drive"
+  type: "local_file"
+  # Provider name (plugin-specific)
+  provider: ""
+  # Plugin ID for the datasource
+  plugin_id: ""
+  # File paths for local_file datasource
+  file_paths: []
+  # URLs for website_crawl datasource
+  urls: []
+
+processing:
+  # Chunking mode: "text_model", "qa_model", "hierarchical_model"
+  chunk_mode: "text_model"
+  # Maximum tokens per chunk
+  max_tokens: 500
+  # Chunk overlap in tokens
+  chunk_overlap: 50
+  # Separator for text splitting
+  separator: "\n\n"
+  # Pre-processing rules
+  remove_extra_spaces: true
+  remove_urls_emails: false
+
+embedding:
+  # Embedding model provider (e.g., "openai", "cohere")
+  provider: "openai"
+  # Embedding model ID
+  model: "text-embedding-3-small"
+
+execution:
+  # Run in preview mode first (shows estimates without indexing)
+  preview_first: true
+  # Response mode: "blocking"
+  response_mode: "blocking"
+
+export:
+  # Include secret credentials in DSL export
+  include_secrets: false
